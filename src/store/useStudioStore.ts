@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import * as turf from "@turf/turf";
 import { SEED_JOURNEYS } from "@/lib/data/seedPlayers";
+import type { LanguageCode } from "@/lib/i18n/translations";
 import type {
   AspectRatio,
   ClubHubData,
@@ -40,6 +41,7 @@ interface StudioState {
   storyHook: string;
   enableExportAudio: boolean;
   exportAccentColor: string;
+  language: LanguageCode;
 
   // Export status
   isExporting: boolean;
@@ -70,6 +72,7 @@ interface StudioState {
   setStoryHook: (hook: string) => void;
   setEnableExportAudio: (enabled: boolean) => void;
   setExportAccentColor: (color: string) => void;
+  setLanguage: (lang: LanguageCode) => void;
   setExportState: (isExporting: boolean, progress?: number, statusText?: string) => void;
   updateClubCoords: (
     clubId: string,
@@ -128,6 +131,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   storyHook: "",
   enableExportAudio: true,
   exportAccentColor: "#C8FF00",
+  language: "en",
 
   isExporting: false,
   exportProgress: 0,
@@ -263,6 +267,7 @@ export const useStudioStore = create<StudioState>((set, get) => ({
   setStoryHook: (storyHook) => set({ storyHook }),
   setEnableExportAudio: (enableExportAudio) => set({ enableExportAudio }),
   setExportAccentColor: (exportAccentColor) => set({ exportAccentColor }),
+  setLanguage: (language) => set({ language }),
   setExportState: (isExporting, exportProgress = 0, exportStatusText = "") =>
     set({ isExporting, exportProgress, exportStatusText }),
 

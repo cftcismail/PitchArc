@@ -28,10 +28,10 @@ const MAP_STYLE_URLS: Record<MapStyleId, string> = {
   "tactical-minimal": "https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json",
 };
 
-function createPlaneImage(): Promise<HTMLImageElement> {
+function createKickingPlayerImage(): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+      <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
         <defs>
           <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="2.5" result="blur" />
@@ -41,11 +41,26 @@ function createPlaneImage(): Promise<HTMLImageElement> {
             </feMerge>
           </filter>
         </defs>
-        <path filter="url(#glow)" fill="#F8FAFC" stroke="#C8FF00" stroke-width="1.5"
-          d="M32 6 L36.5 24 L54 34 L54 39 L36.5 33.5 L35.5 48 L42 53 L42 57 L32 54 L22 57 L22 53 L28.5 48 L27.5 33.5 L10 39 L10 34 L27.5 24 Z" />
+        <g filter="url(#glow)">
+          <!-- Dark stadium badge backing -->
+          <circle cx="36" cy="36" r="28" fill="#070B14" fill-opacity="0.88" stroke="#C8FF00" stroke-width="2.2" />
+          <!-- Motion trail behind ball -->
+          <path d="M40 46 L52 44 M43 50 L54 49" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+          <!-- Footballer head -->
+          <circle cx="29" cy="19" r="4.5" fill="#F8FAFC" />
+          <!-- Torso & arms -->
+          <path d="M28 24 L24 37 L16 32 M27 26 L36 29" stroke="#F8FAFC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <!-- Planting leg -->
+          <path d="M24 37 L19 52" stroke="#F8FAFC" stroke-width="3.6" stroke-linecap="round" fill="none" />
+          <!-- Kicking leg (high follow-through) -->
+          <path d="M25 37 L38 42 L45 46" stroke="#C8FF00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <!-- Soccer ball -->
+          <circle cx="51" cy="46" r="5.8" fill="#F8FAFC" stroke="#070B14" stroke-width="1.4" />
+          <polygon points="51,42.5 53.5,44.4 52.5,47.4 49.5,47.4 48.5,44.4" fill="#070B14" />
+        </g>
       </svg>
     `;
-    const img = new Image(64, 64);
+    const img = new Image(72, 72);
     img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -286,7 +301,7 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
 
       if (!map.hasImage("pitcharc-plane-icon")) {
         try {
-          const img = await createPlaneImage();
+          const img = await createKickingPlayerImage();
           if (!map.hasImage("pitcharc-plane-icon")) {
             map.addImage("pitcharc-plane-icon", img);
           }
@@ -382,9 +397,9 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
           source: "pitcharc-plane",
           layout: {
             "icon-image": "pitcharc-plane-icon",
-            "icon-size": 0.58,
-            "icon-rotate": ["get", "bearing"],
-            "icon-rotation-alignment": "map",
+            "icon-size": 0.68,
+            "icon-rotate": 0,
+            "icon-rotation-alignment": "viewport",
             "icon-allow-overlap": true,
             "icon-ignore-placement": true,
           },

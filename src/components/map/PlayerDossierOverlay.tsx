@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { ClubCrest } from "@/components/brand/MediaBadges";
 import { formatDistanceKm, formatFeeEur } from "@/lib/geo/formatters";
+import { getTranslations } from "@/lib/i18n/translations";
 import { useStudioStore } from "@/store/useStudioStore";
 import type { ClubNode } from "@/types/studio";
 
@@ -36,6 +37,8 @@ function PlayerDossierCard() {
   const journey = useStudioStore((s) => s.journey);
   const setShowDossier = useStudioStore((s) => s.setShowDossier);
   const startJourneyFromDossier = useStudioStore((s) => s.startJourneyFromDossier);
+  const language = useStudioStore((s) => s.language);
+  const t = getTranslations(language);
 
   const [countdown, setCountdown] = useState(AUTO_START_SECONDS);
   const [autoStartPaused, setAutoStartPaused] = useState(false);
@@ -326,7 +329,7 @@ function PlayerDossierCard() {
                       <Pause className="w-3.5 h-3.5" />
                       {autoStartPaused
                         ? "Keep reading"
-                        : `Auto-play in ${countdown}s`}
+                        : `${t.autoStartingIn} ${countdown}s`}
                     </button>
 
                     <button
@@ -335,7 +338,7 @@ function PlayerDossierCard() {
                       className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#C8FF00] hover:bg-[#d8ff45] text-[#070B14] font-display font-bold text-xs tracking-wide transition-all shadow-[0_0_24px_rgba(200,255,0,0.34)]"
                     >
                       <Play className="w-4 h-4 fill-current" />
-                      Start 3D Career Animation
+                      {t.startAnimation}
                     </button>
                   </div>
                 </div>

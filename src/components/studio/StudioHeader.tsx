@@ -19,7 +19,9 @@ import {
   X,
 } from "lucide-react";
 import { PitchArcLogo } from "@/components/brand/PitchArcLogo";
+import { LanguageSwitcher } from "@/components/brand/LanguageSwitcher";
 import { ClubCrest, PlayerAvatar } from "@/components/brand/MediaBadges";
+import { getTranslations } from "@/lib/i18n/translations";
 import { useStudioStore } from "@/store/useStudioStore";
 import type { CatalogSearchItem } from "@/types/studio";
 
@@ -40,6 +42,8 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
   const loadClubHub = useStudioStore((s) => s.loadClubHub);
   const isExporting = useStudioStore((s) => s.isExporting);
   const isLoadingJourney = useStudioStore((s) => s.isLoadingJourney);
+  const language = useStudioStore((s) => s.language);
+  const t = getTranslations(language);
 
   const [query, setQuery] = useState("");
   const [filterTab, setFilterTab] = useState<"all" | "players" | "clubs">("all");
@@ -151,7 +155,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
                 setQuery(e.target.value);
                 setOpenDropdown(true);
               }}
-              placeholder="Search any player or club (Osimhen, Galatasaray, Hagi...)"
+              placeholder={t.searchPlaceholder}
               className="w-full bg-transparent text-xs sm:text-sm text-[#F8FAFC] placeholder:text-[#94A3B8]/70 outline-none"
             />
             {query ? (
@@ -329,7 +333,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
               }`}
             >
               <Database className="w-3.5 h-3.5 text-[#FFB020]" />
-              Global Directory
+              {t.globalDirectory}
             </button>
           </div>
 
@@ -346,12 +350,12 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
               {mapStyle === "globe-3d" ? (
                 <>
                   <Globe2 className="w-3.5 h-3.5 text-[#C8FF00]" />
-                  3D Globe
+                  {t.globe3D}
                 </>
               ) : (
                 <>
                   <MapIcon className="w-3.5 h-3.5 text-[#00E5FF]" />
-                  2D Map
+                  {t.map2D}
                 </>
               )}
             </button>
@@ -360,6 +364,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
 
         {/* Right: Compare + Share + Quick Preview + Dedicated Video Editor Mode Toggle */}
         <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           {!activeClubHub && onCompareClick && (
             <button
               type="button"
@@ -368,7 +373,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#111827]/90 hover:bg-white/10 text-[#F8FAFC] border border-white/10 transition-colors"
             >
               <ArrowRightLeft className="w-3.5 h-3.5 text-[#C8FF00]" />
-              <span className="hidden sm:inline">Compare</span>
+              <span className="hidden sm:inline">{t.compare}</span>
             </button>
           )}
           <button
@@ -380,12 +385,12 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
             {copiedShare ? (
               <>
                 <Check className="w-3.5 h-3.5 text-[#C8FF00]" />
-                <span className="hidden sm:inline text-[#C8FF00]">Copied</span>
+                <span className="hidden sm:inline text-[#C8FF00]">{t.copied}</span>
               </>
             ) : (
               <>
                 <Share2 className="w-3.5 h-3.5 text-[#94A3B8]" />
-                <span className="hidden sm:inline">Share</span>
+                <span className="hidden sm:inline">{t.share}</span>
               </>
             )}
           </button>
@@ -397,7 +402,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#111827]/90 hover:bg-white/10 text-[#F8FAFC] border border-white/10 transition-colors disabled:opacity-50"
           >
             <Play className="w-3.5 h-3.5 text-[#00E5FF]" />
-            <span className="hidden sm:inline">Play Journey</span>
+            <span className="hidden sm:inline">{t.playJourney}</span>
           </button>
 
           {mode === "video-editor" ? (
@@ -408,7 +413,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
                 disabled={isExporting}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-[#F8FAFC] border border-white/15 transition-colors"
               >
-                Exit Editor
+                {t.exitEditor}
               </button>
               <button
                 type="button"
@@ -424,7 +429,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
                 ) : (
                   <>
                     <Download className="w-3.5 h-3.5" />
-                    <span>Export Video</span>
+                    <span>{t.exportVideo}</span>
                   </>
                 )}
               </button>
@@ -436,7 +441,7 @@ export function StudioHeader({ onExportClick, onPreviewClick, onCompareClick }: 
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#C8FF00] hover:bg-[#d6ff3d] text-[#070B14] font-display font-bold transition-all shadow-[0_0_20px_rgba(200,255,0,0.28)]"
             >
               <Video className="w-3.5 h-3.5" />
-              <span>Video Editor</span>
+              <span>{t.videoEditor}</span>
             </button>
           )}
         </div>

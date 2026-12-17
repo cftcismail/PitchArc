@@ -224,6 +224,51 @@ export function drawCompositeFrame({
 
       ctx.restore();
     }
+
+    // 2c. Draw kicking footballer + soccer ball at active flight position
+    if (sample.planePosition) {
+      const projectedKicker = projectLngLat(sample.planePosition[0], sample.planePosition[1]);
+      if (projectedKicker) {
+        const kx = ((projectedKicker.x * dprX - sx) / sw) * width;
+        const ky = ((projectedKicker.y * dprY - sy) / sh) * height;
+        const kr = 22 * scale;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(kx, ky, kr, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(7, 11, 20, 0.9)";
+        ctx.fill();
+        ctx.lineWidth = 2.5 * scale;
+        ctx.strokeStyle = accentColor;
+        ctx.stroke();
+
+        // Kicker silhouette + ball
+        ctx.strokeStyle = "#F8FAFC";
+        ctx.lineWidth = 2.6 * scale;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.arc(kx - 5 * scale, ky - 11 * scale, 3 * scale, 0, Math.PI * 2);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(kx - 5 * scale, ky - 7 * scale);
+        ctx.lineTo(kx - 8 * scale, ky + 2 * scale);
+        ctx.lineTo(kx - 11 * scale, ky + 11 * scale);
+        ctx.stroke();
+
+        ctx.strokeStyle = accentColor;
+        ctx.beginPath();
+        ctx.moveTo(kx - 7 * scale, ky + 2 * scale);
+        ctx.lineTo(kx + 4 * scale, ky + 6 * scale);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(kx + 10 * scale, ky + 7 * scale, 4 * scale, 0, Math.PI * 2);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.restore();
+      }
+    }
   }
 
   // 3. Subtle top & bottom broadcast gradients for legibility

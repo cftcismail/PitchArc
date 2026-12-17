@@ -1,0 +1,348 @@
+export type LanguageCode =
+  | "en"
+  | "tr"
+  | "es"
+  | "fr"
+  | "pt"
+  | "de"
+  | "it"
+  | "ar"
+  | "zh"
+  | "ja";
+
+export interface LanguageOption {
+  code: LanguageCode;
+  nativeName: string;
+  englishName: string;
+  flag: string;
+  dir?: "ltr" | "rtl";
+}
+
+export const SUPPORTED_LANGUAGES: LanguageOption[] = [
+  { code: "en", nativeName: "English", englishName: "English", flag: "🇬🇧" },
+  { code: "tr", nativeName: "Türkçe", englishName: "Turkish", flag: "🇹🇷" },
+  { code: "es", nativeName: "Español", englishName: "Spanish", flag: "🇪🇸" },
+  { code: "fr", nativeName: "Français", englishName: "French", flag: "🇫🇷" },
+  { code: "pt", nativeName: "Português", englishName: "Portuguese", flag: "🇵🇹" },
+  { code: "de", nativeName: "Deutsch", englishName: "German", flag: "🇩🇪" },
+  { code: "it", nativeName: "Italiano", englishName: "Italian", flag: "🇮🇹" },
+  { code: "ar", nativeName: "العربية", englishName: "Arabic", flag: "🇸🇦", dir: "rtl" },
+  { code: "zh", nativeName: "中文", englishName: "Chinese", flag: "🇨🇳" },
+  { code: "ja", nativeName: "日本語", englishName: "Japanese", flag: "🇯🇵" },
+];
+
+export interface UIStrings {
+  searchPlaceholder: string;
+  globalDirectory: string;
+  globe3D: string;
+  map2D: string;
+  compare: string;
+  share: string;
+  copied: string;
+  playJourney: string;
+  videoEditor: string;
+  exitEditor: string;
+  exportVideo: string;
+  videoSettings: string;
+  aspectRatio: string;
+  accentTheme: string;
+  storyHookLabel: string;
+  broadcastAudio: string;
+  generateVideo: string;
+  downloadPoster: string;
+  startAnimation: string;
+  autoStartingIn: string;
+  totalDistance: string;
+  cumulativeFees: string;
+  addMilestone: string;
+  journeyComplete: string;
+  replay: string;
+  createVideo: string;
+}
+
+export const TRANSLATIONS: Record<LanguageCode, UIStrings> = {
+  en: {
+    searchPlaceholder: "Search ANY player or club worldwide (Osimhen, Galatasaray...)",
+    globalDirectory: "Global Directory",
+    globe3D: "3D Globe",
+    map2D: "2D Map",
+    compare: "Compare",
+    share: "Share",
+    copied: "Copied",
+    playJourney: "Play Journey",
+    videoEditor: "Video Editor",
+    exitEditor: "Exit Editor",
+    exportVideo: "Export Video",
+    videoSettings: "Video & Export Settings",
+    aspectRatio: "Video Aspect Ratio",
+    accentTheme: "Broadcast Accent Theme",
+    storyHookLabel: "Video & Poster Hook Headline",
+    broadcastAudio: "Broadcast Audio SFX",
+    generateVideo: "Generate & Download Video",
+    downloadPoster: "Download PNG Poster",
+    startAnimation: "Start 3D Career Animation",
+    autoStartingIn: "Auto-starting in",
+    totalDistance: "Total Distance",
+    cumulativeFees: "Total Fees",
+    addMilestone: "Add Milestone / Custom Event",
+    journeyComplete: "Journey Complete",
+    replay: "Replay",
+    createVideo: "Create Video",
+  },
+  tr: {
+    searchPlaceholder: "Dünyadaki HERHANGİ bir oyuncu veya kulübü ara (Osimhen, Galatasaray...)",
+    globalDirectory: "Küresel Rehber",
+    globe3D: "3D Küre",
+    map2D: "2D Harita",
+    compare: "Karşılaştır",
+    share: "Paylaş",
+    copied: "Kopyalandı",
+    playJourney: "Yolculuğu Oynat",
+    videoEditor: "Video Editör",
+    exitEditor: "Editörden Çık",
+    exportVideo: "Videoyu Dışa Aktar",
+    videoSettings: "Video ve Dışa Aktarım",
+    aspectRatio: "Video En-Boy Oranı",
+    accentTheme: "Yayın Vurgu Teması",
+    storyHookLabel: "Video ve Poster Başlığı",
+    broadcastAudio: "Yayın Ses Efektleri",
+    generateVideo: "Video Oluştur ve İndir",
+    downloadPoster: "PNG Poster İndir",
+    startAnimation: "3D Kariyer Animasyonunu Başlat",
+    autoStartingIn: "Otomatik başlıyor:",
+    totalDistance: "Toplam Mesafe",
+    cumulativeFees: "Toplam Bonservis",
+    addMilestone: "Kilometre Taşı / Özel Olay Ekle",
+    journeyComplete: "Yolculuk Tamamlandı",
+    replay: "Tekrar Oynat",
+    createVideo: "Video Oluştur",
+  },
+  es: {
+    searchPlaceholder: "Busca CUALQUIER jugador o club del mundo (Osimhen, Real Madrid...)",
+    globalDirectory: "Directorio Global",
+    globe3D: "Globo 3D",
+    map2D: "Mapa 2D",
+    compare: "Comparar",
+    share: "Compartir",
+    copied: "Copiado",
+    playJourney: "Reproducir",
+    videoEditor: "Editor de Video",
+    exitEditor: "Salir del Editor",
+    exportVideo: "Exportar Video",
+    videoSettings: "Ajustes de Video",
+    aspectRatio: "Relación de Aspecto",
+    accentTheme: "Tema de Color",
+    storyHookLabel: "Titular del Video y Póster",
+    broadcastAudio: "Efectos de Sonido",
+    generateVideo: "Generar y Descargar Video",
+    downloadPoster: "Descargar Póster PNG",
+    startAnimation: "Iniciar Animación 3D",
+    autoStartingIn: "Iniciando en",
+    totalDistance: "Distancia Total",
+    cumulativeFees: "Tarifas Totales",
+    addMilestone: "Añadir Hito / Evento",
+    journeyComplete: "Viaje Completo",
+    replay: "Repetir",
+    createVideo: "Crear Video",
+  },
+  fr: {
+    searchPlaceholder: "Rechercher N'IMPORTE QUEL joueur ou club (Mbappé, PSG...)",
+    globalDirectory: "Annuaire Mondial",
+    globe3D: "Globe 3D",
+    map2D: "Carte 2D",
+    compare: "Comparer",
+    share: "Partager",
+    copied: "Copié",
+    playJourney: "Lire le Parcours",
+    videoEditor: "Éditeur Vidéo",
+    exitEditor: "Quitter l'Éditeur",
+    exportVideo: "Exporter Vidéo",
+    videoSettings: "Paramètres Vidéo",
+    aspectRatio: "Format d'Image",
+    accentTheme: "Thème Couleur",
+    storyHookLabel: "Titre de l'Histoire",
+    broadcastAudio: "Effets Sonores",
+    generateVideo: "Générer et Télécharger",
+    downloadPoster: "Télécharger Poster PNG",
+    startAnimation: "Lancer l'Animation 3D",
+    autoStartingIn: "Démarrage dans",
+    totalDistance: "Distance Totale",
+    cumulativeFees: "Montant Total",
+    addMilestone: "Ajouter une Étape",
+    journeyComplete: "Parcours Terminé",
+    replay: "Rejouer",
+    createVideo: "Créer Vidéo",
+  },
+  pt: {
+    searchPlaceholder: "Pesquise QUALQUER jogador ou clube do mundo (Neymar, Flamengo...)",
+    globalDirectory: "Diretório Global",
+    globe3D: "Globo 3D",
+    map2D: "Mapa 2D",
+    compare: "Comparar",
+    share: "Compartilhar",
+    copied: "Copiado",
+    playJourney: "Reproduzir",
+    videoEditor: "Editor de Vídeo",
+    exitEditor: "Sair do Editor",
+    exportVideo: "Exportar Vídeo",
+    videoSettings: "Configurações de Vídeo",
+    aspectRatio: "Proporção do Vídeo",
+    accentTheme: "Tema de Destaque",
+    storyHookLabel: "Título do Vídeo e Pôster",
+    broadcastAudio: "Efeitos Sonoros",
+    generateVideo: "Gerar e Baixar Vídeo",
+    downloadPoster: "Baixar Pôster PNG",
+    startAnimation: "Iniciar Animação 3D",
+    autoStartingIn: "Iniciando em",
+    totalDistance: "Distância Total",
+    cumulativeFees: "Taxas Totais",
+    addMilestone: "Adicionar Marco",
+    journeyComplete: "Jornada Concluída",
+    replay: "Repetir",
+    createVideo: "Criar Vídeo",
+  },
+  de: {
+    searchPlaceholder: "JEDEN Spieler oder Verein weltweit suchen (Haaland, Bayern...)",
+    globalDirectory: "Weltverzeichnis",
+    globe3D: "3D-Globus",
+    map2D: "2D-Karte",
+    compare: "Vergleichen",
+    share: "Teilen",
+    copied: "Kopiert",
+    playJourney: "Abspielen",
+    videoEditor: "Video-Editor",
+    exitEditor: "Editor verlassen",
+    exportVideo: "Video exportieren",
+    videoSettings: "Video- & Exporteinstellungen",
+    aspectRatio: "Seitenverhältnis",
+    accentTheme: "Akzentfarbe",
+    storyHookLabel: "Video- & Poster-Überschrift",
+    broadcastAudio: "Broadcast-Soundeffekte",
+    generateVideo: "Video erstellen & laden",
+    downloadPoster: "PNG-Poster laden",
+    startAnimation: "3D-Animation starten",
+    autoStartingIn: "Startet in",
+    totalDistance: "Gesamtstrecke",
+    cumulativeFees: "Gesamtablöse",
+    addMilestone: "Meilenstein hinzufügen",
+    journeyComplete: "Reise abgeschlossen",
+    replay: "Wiederholen",
+    createVideo: "Video erstellen",
+  },
+  it: {
+    searchPlaceholder: "Cerca QUALSIASI giocatore o club nel mondo (Osimhen, Napoli...)",
+    globalDirectory: "Elenco Globale",
+    globe3D: "Globo 3D",
+    map2D: "Mappa 2D",
+    compare: "Confronta",
+    share: "Condividi",
+    copied: "Copiato",
+    playJourney: "Riproduci",
+    videoEditor: "Editor Video",
+    exitEditor: "Esci dall'Editor",
+    exportVideo: "Esporta Video",
+    videoSettings: "Impostazioni Video",
+    aspectRatio: "Proporzioni Video",
+    accentTheme: "Tema Colore",
+    storyHookLabel: "Titolo Video e Poster",
+    broadcastAudio: "Effetti Audio",
+    generateVideo: "Genera e Scarica Video",
+    downloadPoster: "Scarica Poster PNG",
+    startAnimation: "Avvia Animazione 3D",
+    autoStartingIn: "Avvio automatico in",
+    totalDistance: "Distanza Totale",
+    cumulativeFees: "Commissioni Totali",
+    addMilestone: "Aggiungi Tappa",
+    journeyComplete: "Percorso Completato",
+    replay: "Riproduci",
+    createVideo: "Crea Video",
+  },
+  ar: {
+    searchPlaceholder: "ابحث عن أي لاعب أو نادي في العالم (صلاح، الهلال...)",
+    globalDirectory: "الدليل العالمي",
+    globe3D: "مجسم ثلاثي الأبعاد",
+    map2D: "خريطة ثنائية الأبعاد",
+    compare: "مقارنة",
+    share: "مشاركة",
+    copied: "تم النسخ",
+    playJourney: "تشغيل المسيرة",
+    videoEditor: "محرر الفيديو",
+    exitEditor: "إغلاق المحرر",
+    exportVideo: "تصدير الفيديو",
+    videoSettings: "إعدادات الفيديو والتصدير",
+    aspectRatio: "نسبة أبعاد الفيديو",
+    accentTheme: "لون البث",
+    storyHookLabel: "عنوان الفيديو والملصق",
+    broadcastAudio: "المؤثرات الصوتية",
+    generateVideo: "إنشاء وتحميل الفيديو",
+    downloadPoster: "تحميل ملصق PNG",
+    startAnimation: "بدء الرسوم المتحركة ثلاثية الأبعاد",
+    autoStartingIn: "يبدأ تلقائياً خلال",
+    totalDistance: "المسافة الإجمالية",
+    cumulativeFees: "إجمالي الانتقالات",
+    addMilestone: "إضافة محطة جديدة",
+    journeyComplete: "اكتملت المسيرة",
+    replay: "إعادة التشغيل",
+    createVideo: "إنشاء فيديو",
+  },
+  zh: {
+    searchPlaceholder: "搜索全球任意球员或俱乐部（哈兰德、皇马...）",
+    globalDirectory: "全球联赛名录",
+    globe3D: "3D 地球",
+    map2D: "2D 地图",
+    compare: "对比",
+    share: "分享",
+    copied: "已复制",
+    playJourney: "播放生涯",
+    videoEditor: "视频编辑器",
+    exitEditor: "退出编辑",
+    exportVideo: "导出视频",
+    videoSettings: "视频与导出设置",
+    aspectRatio: "视频画面比例",
+    accentTheme: "主题强调色",
+    storyHookLabel: "视频与海报标题",
+    broadcastAudio: "广播音效",
+    generateVideo: "生成并下载视频",
+    downloadPoster: "下载 PNG 海报",
+    startAnimation: "开始 3D 生涯动画",
+    autoStartingIn: "自动播放倒计时",
+    totalDistance: "总旅程距离",
+    cumulativeFees: "累计转会费",
+    addMilestone: "添加自定义里程碑",
+    journeyComplete: "生涯旅程完成",
+    replay: "重播",
+    createVideo: "制作视频",
+  },
+  ja: {
+    searchPlaceholder: "世界中の選手・クラブを検索（三笘、レアル・マドリード...）",
+    globalDirectory: "世界リーグ名鑑",
+    globe3D: "3D 地球儀",
+    map2D: "2D マップ",
+    compare: "比較",
+    share: "共有",
+    copied: "コピー済",
+    playJourney: "再生",
+    videoEditor: "動画エディター",
+    exitEditor: "編集を終了",
+    exportVideo: "動画を書き出す",
+    videoSettings: "動画・書き出し設定",
+    aspectRatio: "アスペクト比",
+    accentTheme: "アクセントテーマ",
+    storyHookLabel: "動画・ポスター見出し",
+    broadcastAudio: "効果音 (SFX)",
+    generateVideo: "動画を生成して保存",
+    downloadPoster: "PNG ポスター保存",
+    startAnimation: "3D キャリアアニメ開始",
+    autoStartingIn: "自動開始まで",
+    totalDistance: "総移動距離",
+    cumulativeFees: "累計移籍金",
+    addMilestone: "マイルストーン追加",
+    journeyComplete: "キャリア完了",
+    replay: "もう一度再生",
+    createVideo: "動画を作成",
+  },
+};
+
+export function getTranslations(lang: LanguageCode): UIStrings {
+  return TRANSLATIONS[lang] ?? TRANSLATIONS.en;
+}

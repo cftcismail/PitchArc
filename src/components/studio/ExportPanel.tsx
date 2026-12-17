@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useStudioStore } from "@/store/useStudioStore";
+import { getTranslations } from "@/lib/i18n/translations";
 import { formatDistanceKm, formatFeeEur } from "@/lib/geo/formatters";
 import type { MapStyleId } from "@/types/studio";
 
@@ -47,6 +48,8 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
   const setEnableExportAudio = useStudioStore((s) => s.setEnableExportAudio);
   const exportAccentColor = useStudioStore((s) => s.exportAccentColor);
   const setExportAccentColor = useStudioStore((s) => s.setExportAccentColor);
+  const language = useStudioStore((s) => s.language);
+  const t = getTranslations(language);
   const isExporting = useStudioStore((s) => s.isExporting);
   const exportProgress = useStudioStore((s) => s.exportProgress);
   const exportStatusText = useStudioStore((s) => s.exportStatusText);
@@ -77,7 +80,7 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
     <aside className="glass-panel rounded-2xl w-[280px] xl:w-[300px] max-h-[calc(100vh-195px)] flex flex-col overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)]">
       <div className="px-4 py-3 border-b border-white/[0.08] flex items-center justify-between">
         <h3 className="font-display font-bold text-xs uppercase tracking-wider text-[#F8FAFC]">
-          Video & Export Settings
+          {t.videoSettings}
         </h3>
         <span className="text-[10px] font-mono-num text-[#C8FF00] bg-[#C8FF00]/10 px-2 py-0.5 rounded-full border border-[#C8FF00]/25">
           60 FPS
@@ -88,7 +91,7 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
         {/* Aspect Ratio Selector */}
         <div>
           <label className="block text-[11px] font-medium text-[#94A3B8] mb-2">
-            Video Aspect Ratio
+            {t.aspectRatio}
           </label>
           <div className="grid grid-cols-2 gap-2.5">
             <button
@@ -256,7 +259,7 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
               />
             </label>
             <label className="flex items-center justify-between text-[11px] text-[#F8FAFC] cursor-pointer">
-              <span>Broadcast Audio SFX</span>
+              <span>{t.broadcastAudio}</span>
               <input
                 type="checkbox"
                 checked={enableExportAudio}
@@ -275,7 +278,7 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
           {/* Broadcast Accent Theme */}
           <div className="pt-2 border-t border-white/[0.08]">
             <label className="block text-[11px] font-medium text-[#94A3B8] mb-1.5">
-              Broadcast Accent Theme
+              {t.accentTheme}
             </label>
             <div className="grid grid-cols-4 gap-1.5">
               {[
@@ -308,7 +311,7 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
           <div className="pt-2 border-t border-white/[0.08]">
             <div className="flex items-center justify-between mb-1.5">
               <label className="text-[11px] font-medium text-[#94A3B8]">
-                Video & Poster Hook Headline
+                {t.storyHookLabel}
               </label>
               {storyHook && (
                 <button
@@ -409,7 +412,7 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
           ) : (
             <>
               <Download className="w-4 h-4" />
-              Generate & Download Video
+              {t.generateVideo}
             </>
           )}
         </button>
@@ -422,7 +425,7 @@ export function ExportPanel({ onExportClick, onSnapshotClick }: ExportPanelProps
             className="w-full flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-[#F8FAFC] font-display font-semibold text-[11px] tracking-wide transition-all disabled:opacity-50"
           >
             <ImageIcon className="w-3.5 h-3.5 text-[#00E5FF]" />
-            Download PNG Poster
+            {t.downloadPoster}
           </button>
         )}
 

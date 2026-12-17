@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ArrowRightLeft, Award, Globe2, Play, Shuffle, Sparkles, Video } from "lucide-react";
 import { PitchArcLogo } from "@/components/brand/PitchArcLogo";
+import { LanguageSwitcher } from "@/components/brand/LanguageSwitcher";
 import { ClubCrest, PlayerAvatar } from "@/components/brand/MediaBadges";
 import { HomeSpotlightSearch } from "@/components/home/HomeSpotlightSearch";
 import { getSupabaseClient } from "@/lib/db/supabase";
@@ -180,6 +181,7 @@ export default async function HomePage() {
       <nav className="relative z-20 max-w-6xl mx-auto px-6 h-18 flex items-center justify-between border-b border-white/[0.06]">
         <PitchArcLogo size="md" />
         <div className="flex items-center gap-3">
+          <LanguageSwitcher />
           <Link
             href="/studio?mode=directory"
             className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-medium text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-white/[0.05] transition-colors"

@@ -27,6 +27,7 @@ import { ClubShowcaseDrawer } from "@/components/studio/ClubShowcaseDrawer";
 import { ComparePlayersModal } from "@/components/studio/ComparePlayersModal";
 import { AddMilestoneModal, EditCoordsModal, EditLegModal } from "@/components/studio/Modals";
 import { buildJourneyArcs, sampleJourneyAtProgress } from "@/lib/geo/arcBuilder";
+import { getTranslations } from "@/lib/i18n/translations";
 import { useStudioStore } from "@/store/useStudioStore";
 import type { ClubNode, TransferLeg } from "@/types/studio";
 
@@ -75,6 +76,8 @@ function StudioContent() {
   const storyHook = useStudioStore((s) => s.storyHook);
   const enableExportAudio = useStudioStore((s) => s.enableExportAudio);
   const exportAccentColor = useStudioStore((s) => s.exportAccentColor);
+  const language = useStudioStore((s) => s.language);
+  const t = getTranslations(language);
   const showDossier = useStudioStore((s) => s.showDossier);
   const error = useStudioStore((s) => s.error);
   const clearError = useStudioStore((s) => s.clearError);
@@ -427,7 +430,7 @@ function StudioContent() {
                 {!isPlaying && progress >= 0.96 && !activeClubHub && (
                   <div className="pointer-events-auto glass-panel-strong rounded-full px-3.5 py-1.5 flex items-center gap-2 border border-[#C8FF00]/35 shadow-[0_12px_36px_rgba(0,0,0,0.65)]">
                     <span className="text-[10px] font-mono-num uppercase tracking-wider text-[#C8FF00] font-bold">
-                      Journey Complete
+                      {t.journeyComplete}
                     </span>
                     <span className="text-white/20">•</span>
                     <button
@@ -436,7 +439,7 @@ function StudioContent() {
                       className="inline-flex items-center gap-1 text-[11px] font-medium text-[#F8FAFC] hover:text-[#C8FF00] transition-colors"
                     >
                       <RotateCcw className="w-3 h-3" />
-                      Replay
+                      {t.replay}
                     </button>
                     <span className="text-white/20">•</span>
                     <button
@@ -445,7 +448,7 @@ function StudioContent() {
                       className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00E5FF] hover:underline"
                     >
                       <ArrowRightLeft className="w-3 h-3" />
-                      Compare
+                      {t.compare}
                     </button>
                     {mode === "explorer" && (
                       <>
@@ -456,7 +459,7 @@ function StudioContent() {
                           className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#C8FF00] text-[#070B14] font-display font-bold text-[10px]"
                         >
                           <Video className="w-3 h-3" />
-                          Create Video
+                          {t.createVideo}
                         </button>
                       </>
                     )}
