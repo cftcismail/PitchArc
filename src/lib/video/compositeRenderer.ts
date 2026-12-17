@@ -225,46 +225,82 @@ export function drawCompositeFrame({
       ctx.restore();
     }
 
-    // 2c. Draw kicking footballer + soccer ball at active flight position
-    if (sample.planePosition) {
-      const projectedKicker = projectLngLat(sample.planePosition[0], sample.planePosition[1]);
-      if (projectedKicker) {
-        const kx = ((projectedKicker.x * dprX - sx) / sw) * width;
-        const ky = ((projectedKicker.y * dprY - sy) / sh) * height;
-        const kr = 22 * scale;
+    // 2c. Draw kicking footballer at origin club during kick-off (0..0.28)
+    if (sample.phase === "flight" && sample.legFlightProgress <= 0.28) {
+      const originPt = projectLngLat(
+        sample.activeLeg.fromClub.longitude,
+        sample.activeLeg.fromClub.latitude
+      );
+      if (originPt) {
+        const fx = ((originPt.x * dprX - sx) / sw) * width;
+        const fy = ((originPt.y * dprY - sy) / sh) * height;
+        const fr = 24 * scale;
         ctx.save();
         ctx.beginPath();
-        ctx.arc(kx, ky, kr, 0, Math.PI * 2);
+        ctx.arc(fx, fy, fr, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(7, 11, 20, 0.9)";
         ctx.fill();
         ctx.lineWidth = 2.5 * scale;
-        ctx.strokeStyle = accentColor;
+        ctx.strokeStyle = "#00E5FF";
         ctx.stroke();
 
-        // Kicker silhouette + ball
+        // Footballer kicking pose
+        ctx.fillStyle = "#F8FAFC";
+        ctx.beginPath();
+        ctx.arc(fx - 4 * scale, fy - 11 * scale, 3.2 * scale, 0, Math.PI * 2);
+        ctx.fill();
+
         ctx.strokeStyle = "#F8FAFC";
         ctx.lineWidth = 2.6 * scale;
         ctx.lineCap = "round";
         ctx.beginPath();
-        ctx.arc(kx - 5 * scale, ky - 11 * scale, 3 * scale, 0, Math.PI * 2);
-        ctx.fillStyle = "#F8FAFC";
-        ctx.fill();
-
-        ctx.beginPath();
-        ctx.moveTo(kx - 5 * scale, ky - 7 * scale);
-        ctx.lineTo(kx - 8 * scale, ky + 2 * scale);
-        ctx.lineTo(kx - 11 * scale, ky + 11 * scale);
+        ctx.moveTo(fx - 4 * scale, fy - 7 * scale);
+        ctx.lineTo(fx - 7 * scale, fy + 2 * scale);
+        ctx.lineTo(fx - 10 * scale, fy + 12 * scale);
         ctx.stroke();
 
         ctx.strokeStyle = accentColor;
         ctx.beginPath();
-        ctx.moveTo(kx - 7 * scale, ky + 2 * scale);
-        ctx.lineTo(kx + 4 * scale, ky + 6 * scale);
+        ctx.moveTo(fx - 6 * scale, fy + 2 * scale);
+        ctx.lineTo(fx + 7 * scale, fy + 6 * scale);
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    // 2d. Draw gliding/spinning soccer ball along active arc
+    if (sample.planePosition) {
+      const projectedBall = projectLngLat(sample.planePosition[0], sample.planePosition[1]);
+      if (projectedBall) {
+        const bx = ((projectedBall.x * dprX - sx) / sw) * width;
+        const by = ((projectedBall.y * dprY - sy) / sh) * height;
+        const loft = 1 + Math.sin(sample.legFlightProgress * Math.PI) * 0.35;
+        const br = 12 * scale * loft;
+
+        ctx.save();
+        ctx.shadowColor = accentColor;
+        ctx.shadowBlur = 14 * scale;
+        ctx.beginPath();
+        ctx.arc(bx, by, br, 0, Math.PI * 2);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.lineWidth = 2 * scale;
+        ctx.strokeStyle = accentColor;
         ctx.stroke();
 
+        // Inner pentagon pattern (rotates with flight progress)
+        ctx.translate(bx, by);
+        ctx.rotate(sample.legFlightProgress * Math.PI * 4);
+        ctx.fillStyle = "#070B14";
         ctx.beginPath();
-        ctx.arc(kx + 10 * scale, ky + 7 * scale, 4 * scale, 0, Math.PI * 2);
-        ctx.fillStyle = "#F8FAFC";
+        for (let i = 0; i < 5; i++) {
+          const ang = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+          const px = Math.cos(ang) * (br * 0.45);
+          const py = Math.sin(ang) * (br * 0.45);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
         ctx.fill();
         ctx.restore();
       }

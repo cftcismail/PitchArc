@@ -28,12 +28,49 @@ const MAP_STYLE_URLS: Record<MapStyleId, string> = {
   "tactical-minimal": "https://basemaps.cartocdn.com/gl/dark-matter-nolabels-gl-style/style.json",
 };
 
+function createSoccerBallImage(): Promise<HTMLImageElement> {
+  return new Promise((resolve, reject) => {
+    const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+        <defs>
+          <filter id="ballGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <radialGradient id="ballGrad" cx="35%" cy="30%" r="68%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="70%" stop-color="#E2E8F0" />
+            <stop offset="100%" stop-color="#94A3B8" />
+          </radialGradient>
+        </defs>
+        <g filter="url(#ballGlow)">
+          <circle cx="32" cy="32" r="21" fill="url(#ballGrad)" stroke="#C8FF00" stroke-width="2.4" />
+          <!-- Classic pentagon + seam lines -->
+          <polygon points="32,22 39.5,27.5 36.6,36.2 27.4,36.2 24.5,27.5" fill="#070B14" />
+          <path d="M32 22 L32 11 M39.5 27.5 L50 23 M36.6 36.2 L44 47 M27.4 36.2 L20 47 M24.5 27.5 L14 23"
+            stroke="#070B14" stroke-width="2.2" stroke-linecap="round" />
+          <polygon points="32,11 26,13 38,13" fill="#070B14" />
+          <polygon points="50,23 52,29 47,29" fill="#070B14" />
+          <polygon points="14,23 12,29 17,29" fill="#070B14" />
+        </g>
+      </svg>
+    `;
+    const img = new Image(64, 64);
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+  });
+}
+
 function createKickingPlayerImage(): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const svg = `
-      <svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+      <svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80">
         <defs>
-          <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+          <filter id="kickGlow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="2.5" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
@@ -41,26 +78,22 @@ function createKickingPlayerImage(): Promise<HTMLImageElement> {
             </feMerge>
           </filter>
         </defs>
-        <g filter="url(#glow)">
-          <!-- Dark stadium badge backing -->
-          <circle cx="36" cy="36" r="28" fill="#070B14" fill-opacity="0.88" stroke="#C8FF00" stroke-width="2.2" />
-          <!-- Motion trail behind ball -->
-          <path d="M40 46 L52 44 M43 50 L54 49" stroke="#00E5FF" stroke-width="2" stroke-linecap="round" opacity="0.85" />
+        <g filter="url(#kickGlow)">
+          <circle cx="40" cy="40" r="30" fill="#070B14" fill-opacity="0.88" stroke="#00E5FF" stroke-width="2.2" />
+          <!-- Kick burst lines -->
+          <path d="M52 46 L62 42 M53 51 L64 51" stroke="#C8FF00" stroke-width="2.4" stroke-linecap="round" />
           <!-- Footballer head -->
-          <circle cx="29" cy="19" r="4.5" fill="#F8FAFC" />
+          <circle cx="33" cy="21" r="5" fill="#F8FAFC" />
           <!-- Torso & arms -->
-          <path d="M28 24 L24 37 L16 32 M27 26 L36 29" stroke="#F8FAFC" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          <path d="M32 26 L27 41 L18 35 M31 28 L42 31" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none" />
           <!-- Planting leg -->
-          <path d="M24 37 L19 52" stroke="#F8FAFC" stroke-width="3.6" stroke-linecap="round" fill="none" />
-          <!-- Kicking leg (high follow-through) -->
-          <path d="M25 37 L38 42 L45 46" stroke="#C8FF00" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-          <!-- Soccer ball -->
-          <circle cx="51" cy="46" r="5.8" fill="#F8FAFC" stroke="#070B14" stroke-width="1.4" />
-          <polygon points="51,42.5 53.5,44.4 52.5,47.4 49.5,47.4 48.5,44.4" fill="#070B14" />
+          <path d="M27 41 L21 57" stroke="#F8FAFC" stroke-width="4" stroke-linecap="round" fill="none" />
+          <!-- Kicking leg striking forward -->
+          <path d="M28 41 L43 46 L51 50" stroke="#C8FF00" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
         </g>
       </svg>
     `;
-    const img = new Image(72, 72);
+    const img = new Image(80, 80);
     img.onload = () => resolve(img);
     img.onerror = reject;
     img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
@@ -210,6 +243,7 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
         (map.getSource("pitcharc-completed") as maplibregl.GeoJSONSource | undefined)?.setData(emptyFC);
         (map.getSource("pitcharc-active") as maplibregl.GeoJSONSource | undefined)?.setData(emptyFC);
         (map.getSource("pitcharc-plane") as maplibregl.GeoJSONSource | undefined)?.setData(emptyFC);
+        (map.getSource("pitcharc-kicker") as maplibregl.GeoJSONSource | undefined)?.setData(emptyFC);
         return;
       }
 
@@ -241,18 +275,41 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
         ],
       };
 
+      const ballSpin = (sample.legFlightProgress * 720) % 360;
+      const ballScale = 0.54 + Math.sin(sample.legFlightProgress * Math.PI) * 0.24;
+
       const planeFeature = {
         type: "FeatureCollection" as const,
         features: [
           {
             type: "Feature" as const,
-            properties: { bearing: sample.planeBearing },
+            properties: { spin: ballSpin, scale: ballScale },
             geometry: {
               type: "Point" as const,
               coordinates: sample.planePosition,
             },
           },
         ],
+      };
+
+      const showKicker = sample.phase === "flight" && sample.legFlightProgress <= 0.28;
+      const kickerFeature = {
+        type: "FeatureCollection" as const,
+        features: showKicker
+          ? [
+              {
+                type: "Feature" as const,
+                properties: {},
+                geometry: {
+                  type: "Point" as const,
+                  coordinates: [
+                    sample.activeLeg.fromClub.longitude,
+                    sample.activeLeg.fromClub.latitude,
+                  ],
+                },
+              },
+            ]
+          : [],
       };
 
       const completedSrc = map.getSource("pitcharc-completed") as maplibregl.GeoJSONSource | undefined;
@@ -263,6 +320,9 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
 
       const planeSrc = map.getSource("pitcharc-plane") as maplibregl.GeoJSONSource | undefined;
       planeSrc?.setData(planeFeature);
+
+      const kickerSrc = map.getSource("pitcharc-kicker") as maplibregl.GeoJSONSource | undefined;
+      kickerSrc?.setData(kickerFeature);
 
       if (allowCameraMove && useStudioStore.getState().followCamera) {
         const now = performance.now();
@@ -301,9 +361,20 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
 
       if (!map.hasImage("pitcharc-plane-icon")) {
         try {
-          const img = await createKickingPlayerImage();
+          const ballImg = await createSoccerBallImage();
           if (!map.hasImage("pitcharc-plane-icon")) {
-            map.addImage("pitcharc-plane-icon", img);
+            map.addImage("pitcharc-plane-icon", ballImg);
+          }
+        } catch {
+          // ignore if unmounted
+        }
+      }
+
+      if (!map.hasImage("pitcharc-kicker-icon")) {
+        try {
+          const kickerImg = await createKickingPlayerImage();
+          if (!map.hasImage("pitcharc-kicker-icon")) {
+            map.addImage("pitcharc-kicker-icon", kickerImg);
           }
         } catch {
           // ignore if unmounted
@@ -320,6 +391,9 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
       }
       if (!map.getSource("pitcharc-plane")) {
         map.addSource("pitcharc-plane", { type: "geojson", data: emptyFC });
+      }
+      if (!map.getSource("pitcharc-kicker")) {
+        map.addSource("pitcharc-kicker", { type: "geojson", data: emptyFC });
       }
 
       if (!map.getLayer("pitcharc-completed-glow")) {
@@ -390,6 +464,22 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
         });
       }
 
+      if (!map.getLayer("pitcharc-kicker-symbol")) {
+        map.addLayer({
+          id: "pitcharc-kicker-symbol",
+          type: "symbol",
+          source: "pitcharc-kicker",
+          layout: {
+            "icon-image": "pitcharc-kicker-icon",
+            "icon-size": 0.72,
+            "icon-rotate": 0,
+            "icon-rotation-alignment": "viewport",
+            "icon-allow-overlap": true,
+            "icon-ignore-placement": true,
+          },
+        });
+      }
+
       if (!map.getLayer("pitcharc-plane-symbol")) {
         map.addLayer({
           id: "pitcharc-plane-symbol",
@@ -397,8 +487,8 @@ export function MapCanvas({ canvasHandleRef }: MapCanvasProps) {
           source: "pitcharc-plane",
           layout: {
             "icon-image": "pitcharc-plane-icon",
-            "icon-size": 0.68,
-            "icon-rotate": 0,
+            "icon-size": ["coalesce", ["get", "scale"], 0.6],
+            "icon-rotate": ["coalesce", ["get", "spin"], 0],
             "icon-rotation-alignment": "viewport",
             "icon-allow-overlap": true,
             "icon-ignore-placement": true,
