@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Player {
+  id            String     @id @default(cuid())
+  externalApiId Int        @unique
+  fullName      String
+  nationality   String?
+  photoUrl      String?
+  lastSyncedAt  DateTime   @default(now())
+  transfers     Transfer[]
+
+  @@index([fullName])
+}
+
+model Club {
+  id            String     @id @default(cuid())
+  externalApiId Int        @unique
+  name          String
+  city          String?
+  country       String?
+  logoUrl       String?
+  latitude      Float
+  longitude     Float
+  transfersFrom Transfer[] @relation("FromClub")
+  transfersTo   Transfer[] @relation("ToClub")
+
+  @@index([name])
+}
+
+model Transfer {
+  id           String   @id @default(cuid())
+  playerId     String
+  fromClubId   String
+  toClubId     String
+  transferDate DateTime
+  feeEur       Int?     // Euro cinsinden (0 = Bedelsiz, null = Bilinmiyor)
+  transferType String   // "TRANSFER" | "LOAN" | "FREE" | "YOUTH"
+
+  player   Player @relation(fields: [playerId], references: [id], onDelete: Cascade)
+  fromClub Club   @relation("FromClub", fields: [fromClubId], references: [id])
+  toClub   Club   @relation("ToClub", fields: [toClubId], references: [id])
+
+  @@index([playerId, transferDate])
+}
